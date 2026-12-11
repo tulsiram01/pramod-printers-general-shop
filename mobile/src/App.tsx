@@ -23,6 +23,17 @@ function Footer() {
 }
 
 function Home() {
+  useEffect(() => {
+    const handle = (event: MouseEvent) => {
+      const anchor = (event.target as Element | null)?.closest("a[href^='#']");
+      const id = anchor?.getAttribute("href")?.slice(1);
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (target) { event.preventDefault(); target.scrollIntoView({behavior:"smooth"}); }
+    };
+    document.addEventListener("click", handle);
+    return () => document.removeEventListener("click", handle);
+  }, []);
   const [designs, setDesigns] = useState<Design[]>([]);
   const [category, setCategory] = useState("सभी");
   const [loading, setLoading] = useState(true);
