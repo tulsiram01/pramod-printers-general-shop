@@ -37,13 +37,10 @@ jobs:
           "$SDKMANAGER" --version
           "$SDKMANAGER" 'platforms;android-35' 'build-tools;35.0.0'
       - run: npm install
-      - name: Load existing public Supabase configuration
+      - name: Load mobile public Supabase configuration
         run: |
-          if [ -z "$VITE_SUPABASE_URL" ] || [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
-            cp ../react-preview/.env.production .env.production
-            printf 'VITE_SUPABASE_URL=%s\n' "$(grep '^VITE_SUPABASE_URL=' .env.production | cut -d= -f2-)" >> "$GITHUB_ENV"
-            printf 'VITE_SUPABASE_ANON_KEY=%s\n' "$(grep '^VITE_SUPABASE_ANON_KEY=' .env.production | cut -d= -f2-)" >> "$GITHUB_ENV"
-          fi
+          printf 'VITE_SUPABASE_URL=%s\n' 'https://czjsiowmfzxyoyrwkxmz.supabase.co' >> "$GITHUB_ENV"
+          printf 'VITE_SUPABASE_ANON_KEY=%s\n' 'sb_publishable_HX2H8O7aKm77mkLjblS49g_3WxvcmDr' >> "$GITHUB_ENV"
       - run: npm run build
       - run: npx cap add android
       - name: Set Android version
