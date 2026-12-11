@@ -1,3 +1,4 @@
+import UpdateChecker from "./UpdateChecker";
 import { App as NativeApp } from "@capacitor/app";
 import { useLocation, useParams, Navigate } from "react-router-dom";
 import { PushNotifications } from "@capacitor/push-notifications";
@@ -122,5 +123,5 @@ export default function App() {
   useEffect(()=>{if(!Capacitor.isNativePlatform())return;const handle=NativeApp.addListener("backButton",()=>{if(document.querySelector(".preview-overlay")){window.dispatchEvent(new Event("pp-close-preview"));return;}if(location.pathname!=="/")navigate("/");else void NativeApp.minimizeApp();});return()=>{void handle.then(h=>h.remove());};},[location.pathname,navigate]);
   useEffect(()=>{if(Capacitor.isNativePlatform())void SplashScreen.hide().catch(()=>{});},[]);
   useEffect(()=>{window.scrollTo(0,0);},[location.pathname]);
-  return <Routes><Route path="/" element={<Home/>}/>{["services","forms","aeps","about","contact","order","developer","privacy","terms"].map(page=><Route key={page} path={"/"+page} element={<Home page={page}/>}/>)}<Route path="/gallery" element={<Home page="gallery"/>}/><Route path="/gallery/:id" element={<Home page="gallery"/>}/><Route path="/admin" element={<Navigate to="/admin/login" replace/>}/><Route path="/admin/login" element={<Admin/>}/><Route path="/admin/dashboard" element={<Admin/>}/><Route path="/admin/designs" element={<Admin/>}/><Route path="*" element={<Navigate to="/" replace/>}/></Routes>;
+  return <><UpdateChecker/><Routes><Route path="/" element={<Home/>}/>{["services","forms","aeps","about","contact","order","developer","privacy","terms"].map(page=><Route key={page} path={"/"+page} element={<Home page={page}/>}/>)}<Route path="/gallery" element={<Home page="gallery"/>}/><Route path="/gallery/:id" element={<Home page="gallery"/>}/><Route path="/admin" element={<Navigate to="/admin/login" replace/>}/><Route path="/admin/login" element={<Admin/>}/><Route path="/admin/dashboard" element={<Admin/>}/><Route path="/admin/designs" element={<Admin/>}/><Route path="*" element={<Navigate to="/" replace/>}/></Routes></>;
 }
