@@ -1,6 +1,11 @@
 name: Pramod Printers Android
 on:
   workflow_dispatch:
+    inputs:
+      release:
+        description: 'Build unsigned release AAB for signing'
+        type: boolean
+        default: false
   push:
     branches: [mobile-app]
     paths: ['mobile/**', '.github/workflows/mobile-android.yml']
@@ -37,10 +42,29 @@ jobs:
           mkdir -p assets
           cp public/logo.png assets/logo.png
           npx capacitor-assets generate --android --iconBackgroundColor '#760b18' --splashBackgroundColor '#760b18'
+      - name: Configure Firebase when provided
+        env:
+          FIREBASE_CONFIG: ${{ secrets.ANDROID_GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$FIREBASE_CONFIG" ]; then
+            printf '%s' "$FIREBASE_CONFIG" > android/app/google-services.json
+          fi
       - run: npx cap sync android
       - run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: Pramod-Printers-v1.0-debug
           path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+      - name: Build unsigned release bundle
+        if: github.event_name == 'workflow_dispatch' && inputs.release
+        run: |
+          test -n "$VITE_SUPABASE_URL"
+          test -n "$VITE_SUPABASE_ANON_KEY"
+          cd android && ./gradlew bundleRelease
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.release
+        with:
+          name: Pramod-Printers-v1.0-unsigned-aab
+          path: mobile/android/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
