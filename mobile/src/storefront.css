@@ -1,0 +1,1135 @@
+@font-face {
+  font-family: DM;
+  src: url(/studio/dm-sans-latin-wght-normal.woff2) format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url(/studio/fraunces-latin-wght-italic.woff2) format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Hindi;
+  src: url(/studio/noto-sans-devanagari-devanagari-wght-normal.woff2)
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+body {
+  margin: 0;
+}
+.pp,
+.pp * {
+  box-sizing: border-box;
+}
+.pp {
+  --ink: #19191b;
+  --orange: #f14b24;
+  --muted: #55565c;
+  --border: #dbdcd9;
+  --paper: #faf8f3;
+  font:
+    400 1rem/1.52 DM,
+    Hindi,
+    sans-serif;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  background: white;
+}
+.pp :where(a, button) {
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.pp :where(button, a, input, textarea, select):focus-visible {
+  outline: 3px solid #294ee2;
+  outline-offset: 3px;
+}
+.pp :where(h1, h2, h3, p) {
+  margin: 0;
+}
+.pp svg:not(.shop-brand svg) {
+  height: 1.25rem;
+  width: 1.25rem;
+  flex-shrink: 0;
+  stroke-width: 1.85;
+}
+.pp .wrap {
+  width: min(88%, 1320px);
+  margin-inline: auto;
+}
+.pp header {
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #17171712;
+}
+.pp .head,
+.pp nav,
+.pp .shop-brand,
+.pp .tools,
+.pp .actions,
+.pp .shop-btn,
+.pp .lang,
+.pp .section-head,
+.pp .controls,
+.pp .round,
+.pp .overline,
+.pp footer,
+.pp .about,
+.pp .about span,
+.pp .count,
+.pp .count span,
+.pp .selected,
+.pp .search,
+.pp footer button,
+.pp .likes {
+  display: flex;
+  align-items: center;
+}
+.pp .head {
+  min-height: 84px;
+  justify-content: space-between;
+  gap: 22px;
+}
+.pp .shop-brand {
+  font-size: 1.35rem;
+  line-height: 1.06;
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  gap: 9px;
+  white-space: nowrap;
+}
+.pp .shop-brand small {
+  display: block;
+  font-size: 0.73rem;
+  letter-spacing: 0.235em;
+  font-weight: 750;
+  margin-top: 5px;
+}
+.pp nav {
+  gap: clamp(16px, 2.25vw, 42px);
+  font-size: 0.97rem;
+  font-weight: 550;
+}
+.pp nav a,
+.pp nav button,
+.pp footer :is(a, button) {
+  transition: color 0.18s;
+  white-space: nowrap;
+}
+.pp nav a {
+  position: relative;
+}
+.pp nav a.active,
+.pp nav :hover,
+.pp footer :hover,
+.pp .likes:hover,
+.pp .lang:hover {
+  color: #de411a;
+}
+.pp nav a.active:after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  height: 2px;
+  left: 0;
+  right: 0;
+  background: currentColor;
+}
+.pp .tools {
+  gap: 20px;
+}
+.pp .lang {
+  font-size: 0.95rem;
+  font-weight: 600;
+  gap: 6px;
+}
+.pp .likes {
+  position: relative;
+}
+.pp .likes b {
+  position: absolute;
+  right: -8px;
+  top: -8px;
+  background: var(--orange);
+  color: white;
+  border-radius: 100%;
+  font-size: 11px;
+  width: 17px;
+  line-height: 17px;
+}
+.pp .mobile {
+  display: none;
+}
+.pp .shop-btn {
+  border-radius: 12px;
+  padding: 0 24px;
+  justify-content: center;
+  min-height: 55px;
+  font-weight: 650;
+  gap: 10px;
+  line-height: 1.2;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.pp .shop-btn:hover {
+  transform: translateY(-2px);
+}
+.pp .dark {
+  background: var(--ink);
+  color: white;
+}
+.pp .head .dark {
+  padding: 0 20px;
+  font-size: 0.96rem;
+  min-height: 46px;
+}
+.pp .dark:hover {
+  background: #38383d;
+}
+.pp .hot {
+  background: #e9441d;
+  color: white;
+}
+.pp .hot:hover {
+  background: #c93110;
+}
+.pp .line {
+  border: 1px solid #9d9d99;
+}
+.pp .line:hover,
+.pp .round:hover {
+  border-color: var(--ink);
+  background: #f1efe9;
+}
+.pp .shop-hero {
+  overflow: hidden;
+  background: var(--paper);
+}
+.pp .layout {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+  min-height: clamp(486px, 39.5vw, 620px);
+  padding-block: clamp(36px, 3.7vw, 69px);
+}
+.pp .overline {
+  color: #d63d16;
+  gap: 10px;
+  text-transform: uppercase;
+  font-weight: 750;
+  letter-spacing: 0.145em;
+  font-size: 0.83rem;
+}
+.pp .overline svg {
+  width: 25px;
+  height: 25px;
+  color: var(--orange);
+}
+.pp h1 {
+  font-weight: 760;
+  font-size: clamp(4.9rem, 6.85vw, 6.95rem);
+  letter-spacing: -0.073em;
+  line-height: 1.009;
+  margin: 18px 0 22px;
+}
+.pp h1 em {
+  font-family: Fraunces, serif;
+  color: var(--orange);
+  letter-spacing: -0.067em;
+  font-weight: 530;
+  font-size: 1.045em;
+}
+.pp .intro p {
+  font-size: clamp(1.08rem, 1.3vw, 1.3rem);
+  max-width: 25.6em;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.pp .actions {
+  gap: 14px;
+  margin-top: 30px;
+}
+.pp .shop-hero-art {
+  width: 107%;
+  filter: brightness(1.045);
+  mix-blend-mode: multiply;
+  margin-left: -1%;
+  pointer-events: none;
+}
+.pp .shop-hero-art img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mask-image:
+    linear-gradient(to right, transparent, black 6%, black 96%, transparent),
+    linear-gradient(to bottom, transparent, #000 1%, #000 99%, transparent);
+  mask-composite: intersect;
+}
+.pp.hi h1,
+.pp.hi h1 em {
+  font-family: Hindi, sans-serif;
+  font-size: clamp(3.4rem, 5.45vw, 5.5rem);
+  line-height: 1.2;
+  font-style: normal;
+  letter-spacing: -0.055em;
+  font-weight: 760;
+}
+.pp.hi h1 {
+  margin: 32px 0 12px;
+}
+.pp.hi .overline {
+  letter-spacing: 0.035em;
+  font-size: 1rem;
+}
+.pp.hi h2 {
+  letter-spacing: -0.035em;
+}
+.pp h2 {
+  font-size: clamp(1.85rem, 2.65vw, 2.7rem);
+  letter-spacing: -0.052em;
+  font-weight: 730;
+  line-height: 1.23;
+}
+.pp .section-head,
+.pp .count {
+  justify-content: space-between;
+  gap: 16px;
+}
+.pp .products {
+  padding: 43px 0 52px;
+}
+.pp .round {
+  border: 1px solid var(--border);
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #fff;
+}
+.pp .controls {
+  gap: 10px;
+}
+.pp .view {
+  font-weight: 650;
+  color: #cf3b17;
+  font-size: 1rem;
+  margin-right: 10px;
+}
+.pp .view:hover {
+  text-decoration: underline;
+}
+.pp .rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 100px) / 6);
+  gap: 20px;
+  scrollbar-width: none;
+  overflow: auto;
+  scroll-snap-type: x mandatory;
+  position: relative;
+  padding: 4px;
+  margin: 21px -4px -4px;
+}
+.pp .rail::-webkit-scrollbar {
+  display: none;
+}
+.pp .rail button {
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  text-align: center;
+}
+.pp .rail img,
+.pp .tile img,
+.pp .browse img {
+  width: 100%;
+  aspect-ratio: 1.07;
+  display: block;
+  object-fit: cover;
+  border-radius: 17px;
+  transition: transform 0.22s;
+}
+.pp :is(.rail button, .tile, .browse button):hover img {
+  transform: scale(0.97);
+}
+.pp strong {
+  font-weight: 680;
+  letter-spacing: -0.025em;
+  font-size: 1.07rem;
+}
+.pp .gallery {
+  border-top: 1px solid #e5e5e2;
+  padding: 52px 0 66px;
+}
+.pp .search {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  gap: 8px;
+  padding: 0 12px;
+  height: 45px;
+  color: #555;
+}
+.pp .search input {
+  outline: none;
+  border: 0;
+  font: inherit;
+  width: 185px;
+}
+.pp .search:focus-within {
+  box-shadow: 0 0 0 2px #284ede;
+}
+.pp .chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+.pp .chips button {
+  padding: 9px 15px;
+  border-radius: 25px;
+  border: 1px solid var(--border);
+  font-size: 0.92rem;
+  font-weight: 560;
+}
+.pp .chips button:hover {
+  border-color: var(--ink);
+}
+.pp .chips [aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.pp .shop-design-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px 22px;
+}
+.pp .shop-design-grid article {
+  min-width: 0;
+  position: relative;
+}
+.pp .tile {
+  display: block;
+  width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.pp .tile img,
+.pp .unavailable {
+  aspect-ratio: 1.45;
+}
+.pp .tile strong {
+  display: block;
+  margin: 11px 0 2px;
+  font-size: 1.24rem;
+}
+.pp .tile span,
+.pp .entry small,
+.pp form small {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.pp .unavailable {
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+}
+.pp .save {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: 0;
+}
+.pp .save[aria-pressed="true"] {
+  color: var(--orange);
+}
+.pp .about {
+  background: var(--paper);
+  border-radius: 24px;
+  padding: 50px;
+  justify-content: space-between;
+  gap: 22px;
+}
+.pp .about p {
+  max-width: 580px;
+  margin: 12px 0 22px;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+.pp .about span,
+.pp footer button {
+  gap: 7px;
+}
+.pp .about svg {
+  color: var(--orange);
+}
+.pp .about .shop-btn svg {
+  color: white;
+}
+.pp footer {
+  padding: 48px 0;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+}
+.pp footer .shop-brand {
+  margin-right: auto;
+}
+.pp dialog {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  border-radius: 22px;
+  width: min(94%, 600px);
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+}
+.pp dialog::backdrop {
+  background: #13141a80;
+  backdrop-filter: blur(5px);
+}
+.pp .inside {
+  padding: 30px;
+}
+.pp dialog .section-head {
+  margin-bottom: 18px;
+}
+.pp dialog h2 {
+  outline: none;
+  font-size: 1.75rem;
+  overflow-wrap: anywhere;
+}
+.pp dialog p {
+  color: var(--muted);
+}
+.pp dialog form {
+  display: grid;
+  gap: 16px;
+}
+.pp .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.pp form label {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 640;
+  min-width: 0;
+}
+.pp form :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #cdcdc9;
+  border-radius: 10px;
+  font:
+    400 1rem DM,
+    Hindi,
+    sans-serif;
+  background: white;
+  color: var(--ink);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+.pp form textarea {
+  resize: vertical;
+}
+.pp .select {
+  position: relative;
+  display: block;
+}
+.pp form select {
+  appearance: none;
+  padding-right: 32px;
+  text-overflow: ellipsis;
+}
+.pp .select svg {
+  position: absolute;
+  right: 10px;
+  top: 13px;
+  pointer-events: none;
+}
+.pp .count span {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.pp .count input {
+  margin: 0;
+  border: 0;
+  text-align: center;
+  width: 85px;
+  appearance: textfield;
+}
+.pp .count input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.pp .count button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+}
+.pp .selected {
+  gap: 12px;
+  font-weight: 600;
+}
+.pp .selected img {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.pp [role="alert"] {
+  color: #aa2610;
+  font-weight: 600;
+}
+.pp :disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.pp .shop-empty {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding: 14px 0;
+}
+.pp .shop-empty > svg {
+  width: 46px;
+  height: 46px;
+  color: var(--orange);
+}
+.pp .entry {
+  margin-top: 14px;
+  background: var(--paper);
+  padding: 18px;
+  display: grid;
+  gap: 5px;
+  overflow-wrap: anywhere;
+  border-radius: 12px;
+}
+.pp .entry button {
+  text-align: left;
+  margin-top: 6px;
+}
+.pp .browse,
+.pp dialog .shop-design-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.pp .browse button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+.pp .browse img {
+  width: 58px;
+  border-radius: 9px;
+}
+.pp .detail img {
+  width: 100%;
+  max-height: 52vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.pp .detail p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1140px) {
+  .pp .wrap {
+    width: 92%;
+  }
+  .pp .head,
+  .pp .tools {
+    gap: 14px;
+  }
+  .pp .head .shop-btn {
+    padding: 0 13px;
+  }
+  .pp .shop-brand {
+    font-size: 1.18rem;
+  }
+  .pp .shop-brand svg {
+    width: 40px;
+  }
+  .pp nav {
+    font-size: 0.92rem;
+    gap: 17px;
+  }
+  .pp .rail {
+    grid-auto-columns: calc((100% - 64px) / 5);
+    gap: 16px;
+  }
+  .pp h1 {
+    font-size: 7.55vw;
+  }
+  .pp .intro p {
+    max-width: 95%;
+  }
+  .pp .layout {
+    min-height: 440px;
+  }
+  .pp .shop-btn {
+    padding: 0 17px;
+  }
+}
+@media (max-width: 985px) {
+  .pp .mobile {
+    display: flex;
+  }
+  .pp nav {
+    display: none;
+  }
+  .pp nav.expanded {
+    display: flex;
+    position: absolute;
+    inset: 100% 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    background: white;
+    padding: 16px 5% 25px;
+    box-shadow: 0 18px 24px #0001;
+    gap: 6px;
+  }
+  .pp nav a,
+  .pp nav button {
+    padding: 9px 0;
+    text-align: left;
+  }
+  .pp nav a.active:after {
+    display: none;
+  }
+  .pp .layout {
+    grid-template-columns: 48% 52%;
+  }
+  .pp .head {
+    min-height: 72px;
+  }
+  .pp .actions {
+    gap: 9px;
+  }
+  .pp .shop-btn {
+    font-size: 0.94rem;
+    min-height: 49px;
+    gap: 7px;
+    padding: 0 13px;
+  }
+  .pp .rail {
+    grid-auto-columns: calc((100% - 42px) / 4);
+    gap: 14px;
+  }
+  .pp .gallery {
+    padding: 36px 0;
+  }
+  .pp .about {
+    padding: 30px;
+    align-items: start;
+    flex-direction: column;
+  }
+  .pp .about .shop-btn {
+    flex-shrink: 0;
+  }
+  .pp .shop-design-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pp .products {
+    padding: 34px 0;
+  }
+}
+@media (max-width: 760px) {
+  .pp .wrap {
+    width: 90%;
+  }
+  .pp .layout {
+    grid-template-columns: 1fr;
+    padding: 36px 0 20px;
+    gap: 26px;
+  }
+  .pp .shop-hero-art {
+    width: 102%;
+    margin: auto -1%;
+    max-width: 520px;
+    justify-self: center;
+  }
+  .pp h1 {
+    font-size: clamp(3.75rem, 13.7vw, 5.5rem);
+    margin: 14px 0 16px;
+  }
+  .pp.hi h1,
+  .pp.hi h1 em {
+    font-size: clamp(2.65rem, 11.3vw, 4.4rem);
+  }
+  .pp .overline {
+    font-size: 0.74rem;
+    gap: 7px;
+  }
+  .pp .overline svg {
+    width: 20px;
+    height: 20px;
+  }
+  .pp .intro p {
+    font-size: 1.04rem;
+    max-width: 27em;
+  }
+  .pp .actions {
+    margin-top: 22px;
+  }
+  .pp .intro {
+    max-width: 520px;
+    margin: auto;
+    width: 100%;
+  }
+  .pp .shop-btn {
+    padding: 0 18px;
+  }
+  .pp .rail {
+    grid-auto-columns: 38%;
+    margin-right: -5vw;
+    padding-right: 5vw;
+  }
+  .pp .controls .round {
+    display: none;
+  }
+  .pp .view {
+    margin: 0;
+  }
+  .pp h2 {
+    font-size: 1.7rem;
+  }
+  .pp .gallery .section-head {
+    flex-wrap: wrap;
+  }
+  .pp .search {
+    width: 100%;
+  }
+  .pp .search input {
+    width: 100%;
+  }
+  .pp .chips {
+    overflow: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+    margin: 20px 0;
+  }
+  .pp .chips button {
+    white-space: nowrap;
+  }
+  .pp .tools {
+    gap: 16px;
+  }
+  .pp .head .shop-btn {
+    display: none;
+  }
+  .pp .head {
+    min-height: 68px;
+  }
+  .pp .rail strong,
+  .pp .browse strong {
+    font-size: 0.98rem;
+  }
+  .pp .tile strong {
+    font-size: 1rem;
+  }
+  .pp .shop-design-grid {
+    gap: 19px 12px;
+  }
+  .pp .tile img {
+    aspect-ratio: 1;
+  }
+  .pp .tile span {
+    font-size: 0.825rem;
+  }
+  .pp .round {
+    width: 34px;
+    height: 34px;
+  }
+  .pp .save {
+    top: 7px;
+    right: 7px;
+  }
+  .pp .save svg {
+    width: 17px;
+  }
+  .pp footer .shop-brand {
+    width: 100%;
+  }
+  .pp footer {
+    gap: 15px;
+    padding: 34px 0;
+  }
+  .pp .inside {
+    padding: 20px;
+  }
+}
+@media (max-width: 490px) {
+  .pp .shop-brand {
+    gap: 6px;
+    font-size: 1.04rem;
+  }
+  .pp .shop-brand small {
+    font-size: 0.57rem;
+  }
+  .pp .shop-brand svg {
+    width: 34px;
+    height: 38px;
+  }
+  .pp .lang svg {
+    display: none;
+  }
+  .pp .head {
+    gap: 8px;
+  }
+  .pp .actions .shop-btn {
+    flex: 1;
+    padding: 0 7px;
+    font-size: 0.9rem;
+  }
+  .pp .actions .shop-btn svg {
+    width: 17px;
+  }
+  .pp .rail {
+    grid-auto-columns: 44%;
+  }
+  .pp .rail img,
+  .pp .tile img {
+    border-radius: 13px;
+  }
+  .pp .about {
+    padding: 24px;
+  }
+  .pp .products h2 {
+    font-size: 1.5rem;
+  }
+  .pp .view {
+    font-size: 0.94rem;
+  }
+  .pp .browse button {
+    flex-direction: column;
+    align-items: start;
+  }
+  .pp .browse img {
+    width: 100%;
+    aspect-ratio: 1.75;
+  }
+  .pp .pair {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .pp dialog h2 {
+    font-size: 1.4rem;
+  }
+  .pp .inside {
+    padding: 18px;
+  }
+  .pp .rail {
+    margin-top: 13px;
+  }
+  .pp .products {
+    padding-top: 26px;
+  }
+  .pp .detail .actions {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pp * {
+    transition: none !important;
+  }
+}
+
+/* Android safe areas, large tap targets and native-style navigation */
+:root {
+  font-family: DM, Hindi, sans-serif;
+}
+.pp {
+  min-height: 100dvh;
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+.pp header {
+  padding-top: env(safe-area-inset-top);
+}
+.pp .dock {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  box-shadow: 0 -3px 22px #2121210c;
+  border-top: 1px solid #eceae7;
+  background: white;
+  padding: 8px 3px calc(6px + env(safe-area-inset-bottom));
+}
+.pp .dock button {
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-direction: column;
+  color: #59585c;
+  font-size: 0.81rem;
+  font-weight: 600;
+}
+.pp .dock button[aria-pressed="true"] {
+  color: #cc3610;
+}
+.pp .dock svg {
+  width: 22px;
+  height: 22px;
+}
+.pp nav.expanded {
+  max-height: calc(
+    100dvh - 156px - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+  );
+  overflow: auto;
+}
+.pp .tools button {
+  min-height: 40px;
+  min-width: 26px;
+  justify-content: center;
+}
+.pp .likes b {
+  top: 0;
+}
+.pp dialog {
+  max-height: calc(
+    95dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+  );
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pp dialog .section-head {
+  position: sticky;
+  top: -1px;
+  background: white;
+  z-index: 1;
+  padding-block: 8px;
+}
+.pp form .agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.55;
+}
+.pp form input[type="checkbox"] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--orange);
+}
+.pp .detail .enlarge {
+  width: 100%;
+  display: block;
+}
+.pp .detail .zoom-photo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #151518;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  touch-action: pinch-zoom;
+}
+.pp .zoom-photo img {
+  max-height: 100dvh;
+  object-fit: contain;
+  border-radius: 0;
+}
+.pp .zoom-photo svg {
+  position: absolute;
+  top: calc(18px + env(safe-area-inset-top));
+  right: 18px;
+  width: 40px;
+  height: 40px;
+  color: white;
+  background: #13131399;
+  border-radius: 50%;
+  padding: 8px;
+}
+.pp .gallery .section-head h2 {
+  margin-right: auto;
+}
+.pp .gallery .section-head {
+  flex-wrap: wrap;
+}
+.pp .shop-brand {
+  color: var(--ink);
+}
+.pp .shop-hero-art {
+  min-width: 0;
+}
+@media (max-width: 490px) {
+  .pp .layout {
+    gap: 18px;
+    padding-block: 26px 17px;
+  }
+  .pp.hi h1,
+  .pp.hi h1 em {
+    font-size: clamp(2.65rem, 11.7vw, 3.6rem);
+  }
+  .pp.hi h1 {
+    margin: 23px 0 11px;
+  }
+  .pp .shop-hero-art {
+    width: 100%;
+    max-width: 375px;
+  }
+  .pp .intro p {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .pp .actions {
+    gap: 10px;
+    margin-top: 17px;
+  }
+  .pp .actions .shop-btn {
+    min-height: 48px;
+  }
+  .pp .section-head .round {
+    width: 40px;
+    height: 40px;
+  }
+  .pp header .head {
+    min-height: 64px;
+  }
+  .pp .tools {
+    gap: 10px;
+  }
+  .pp dialog .inside {
+    padding-top: 8px;
+  }
+  .pp .shop-brand {
+    white-space: nowrap;
+  }
+}
