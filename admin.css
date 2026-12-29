@@ -572,3 +572,10 @@ th {
 @media (prefers-reduced-motion: reduce) {
   .login-spinner { animation-duration: 1.8s; }
 }
+#requests{scroll-margin-top:80px}
+#requests .panel-head{flex-wrap:wrap;gap:12px}
+#requests [data-list]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:15px;margin:18px 0}
+#requests article{border-radius:14px;padding:16px;border:1px solid #e1e2e5;overflow-wrap:anywhere}
+#requests article p{white-space:pre-wrap;margin:10px 0}
+#requests select{max-width:100%;width:auto;padding:10px;border:1px solid #d7d8de;border-radius:8px;background:white}
+#requests button:disabled{opacity:.45}

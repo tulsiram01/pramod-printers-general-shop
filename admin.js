@@ -226,7 +226,7 @@ function getCategoryTitle(category) {
 
   return (
     CATEGORY_DATA[normalizedCategory]?.title ||
-    CATEGORY_DATA["अन्य"].title
+    normalizedCategory
   );
 }
 
@@ -239,7 +239,7 @@ function getCategoryDescription(category, title = "") {
 
   const description =
     CATEGORY_DATA[normalizedCategory]?.description ||
-    CATEGORY_DATA["अन्य"].description;
+    "अपना डिज़ाइन चुनें और साइज़ व मात्रा की जानकारी भेजें।";
 
   return title ? `${title} - ${description}` : description;
 }
@@ -421,6 +421,7 @@ function showApp() {
   resetSessionTimer();
 
   loadDesigns();
+  setupStudioInbox(sb);
 }
 
 /* ===============================

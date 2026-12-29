@@ -8,7 +8,7 @@ export interface Design {
   created_at: string;
 }
 
-export const CATEGORIES = ["सभी", "शादी कार्ड", "भागवत", "जन्मदिन", "गृह प्रवेश", "अन्य"] as const;
+export const CATEGORIES = ["सभी", "शादी कार्ड", "भागवत", "जन्मदिन", "गृह प्रवेश", "विज़िटिंग कार्ड", "बैनर और फ्लेक्स", "लोगो और ब्रांडिंग", "ब्रोशर और पर्चे", "स्टिकर और लेबल", "निमंत्रण कार्ड", "डिजिटल ग्राफ़िक्स", "ऑफ़िस प्रिंटिंग", "दुकान की सेवाएँ", "अन्य"] as const;
 export type Category = typeof CATEGORIES[number];
 
 export function normalizeCategory(value: string): string {
