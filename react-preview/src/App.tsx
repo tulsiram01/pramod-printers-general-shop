@@ -224,7 +224,7 @@ function Admin() {
                   if (
                     key !== section &&
                     (!document.querySelector(
-                      ".cm-sheet input:not([type=search])",
+                      ".cm-save, form.cm-sheet",
                     ) ||
                       confirm(
                         "Leave this editor? Unsaved changes will be lost.",

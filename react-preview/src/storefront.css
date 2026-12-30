@@ -705,6 +705,9 @@ body {
     display: none;
   }
   .pp nav.expanded {
+    max-height: calc(100dvh - 100px - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     display: flex;
     position: absolute;
     inset: 100% 0 auto;
@@ -968,4 +971,13 @@ body {
   .pp .head nav { gap: 12px; font-size: 14px; }
   .pp .head .tools { gap: 10px; }
   .pp .head .dark svg, .pp .head .lang svg { display: none; }
+}
+
+@media (max-width: 985px) {
+  .pp nav.expanded a[href$="/admin"] {
+    order: -1;
+    font-weight: 750;
+    color: #aa300d;
+    border-bottom: 1px solid #f0ded4;
+  }
 }
