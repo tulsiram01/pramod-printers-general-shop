@@ -1,7 +1,13 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { House, Images, RefreshCw } from "lucide-react";
 import { loadStudioGallery, sendStudioRequest } from "./studioData";
-import { useLayoutEffect, useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  useLayoutEffect,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -536,9 +542,8 @@ export default function Storefront() {
             <Link className="mobile" to="/developer">
               Developer
             </Link>
-            <Link className="mobile" to="/admin">
-              Admin
-            </Link>
+            <Link to="/blog">{t("Blog", "ब्लॉग")}</Link>
+            <Link to="/admin">{t("Admin", "एडमिन")}</Link>
           </nav>
           <div className="tools">
             <button
@@ -782,7 +787,6 @@ export default function Storefront() {
         <Link to="/privacy">Privacy</Link>
         <Link to="/terms">Terms</Link>
         <Link to="/developer">Developer</Link>
-        <Link to="/admin/login">Admin</Link>
       </footer>
       <div className="dock" role="navigation" aria-label="Shop">
         <button aria-pressed={active === "home"} onClick={() => jump("home")}>

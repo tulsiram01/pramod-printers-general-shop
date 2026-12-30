@@ -39,7 +39,8 @@ import {
 } from "lucide-react";
 
 import Storefront from "./Storefront";
-import StudioInbox from "./StudioInbox";
+import { Records as StudioInbox } from "./cms/Records";
+import { Blog } from "./cms/Blog";
 const logo = "./logo.png";
 
 function Header() {
@@ -68,6 +69,8 @@ function Header() {
             ["ऑनलाइन फॉर्म", "#forms"],
             ["हमारे बारे में", "#about"],
             ["Developer", "#developer"],
+            ["Blog", "#blog"],
+            ["Admin", "#admin"],
             ["संपर्क", "#contact"],
           ].map(([label, href]) => (
             <Link key={href} to={href.replace("#", "/")} onClick={close}>
@@ -104,7 +107,6 @@ function Footer() {
           <h4>सहायता</h4>
           <Link to="/forms">ऑनलाइन फॉर्म</Link>
           <Link to="/about">हमारे बारे में</Link>
-          <Link to="/admin/login">Admin Login</Link>
           <Link to="/order">Custom Order</Link>
           <Link to="/developer">Developer</Link>
           <Link to="/privacy">Privacy</Link>
@@ -346,9 +348,9 @@ function Home({ page }: { page: string }) {
           <MessageCircle size={20} />
           Contact
         </Link>
-        <Link to="/admin">
-          <ShieldCheck size={20} />
-          Admin
+        <Link to="/blog">
+          <BookOpen size={20} />
+          Blog
         </Link>
       </nav>
     </>
@@ -688,6 +690,7 @@ function Admin() {
           <Link to="/admin/dashboard">Dashboard</Link>
           <Link to="/admin/designs">Designs</Link>
           <Link to="/admin/studio">Studio inbox</Link>
+          <Link to="/admin/blog">Blog posts</Link>
           {Object.entries(modules).map(([key, m]) => (
             <Link key={key} to={"/admin/" + key}>
               {m.title}
@@ -696,6 +699,7 @@ function Admin() {
           <Link to="/admin/reports">Reports</Link>
         </nav>
         {location.pathname === "/admin/studio" && <StudioInbox />}
+        {location.pathname === "/admin/blog" && <Blog admin home="#/" />}
         {(location.pathname === "/admin/dashboard" ||
           location.pathname === "/admin/reports") && (
           <AdminOverview designCount={designs.length} />
@@ -886,12 +890,13 @@ export default function App() {
             />
           ),
         )}
+        <Route path="/blog" element={<Blog home="#/" />} />
         <Route path="/developer" element={<DeveloperPortfolio />} />
         <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
         <Route path="/admin/login" element={<Admin />} />
         <Route path="/admin/dashboard" element={<Admin />} />
         <Route path="/admin/designs" element={<Admin />} />
-        {[...Object.keys(modules), "reports", "studio"].map((key) => (
+        {[...Object.keys(modules), "reports", "studio", "blog"].map((key) => (
           <Route key={key} path={"/admin/" + key} element={<Admin />} />
         ))}
         <Route path="*" element={<Navigate to="/" replace />} />
