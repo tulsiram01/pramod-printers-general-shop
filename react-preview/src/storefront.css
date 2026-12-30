@@ -963,3 +963,9 @@ body {
     transition: none !important;
   }
 }
+
+@media (min-width: 986px) and (max-width: 1290px) {
+  .pp .head nav { gap: 12px; font-size: 14px; }
+  .pp .head .tools { gap: 10px; }
+  .pp .head .dark svg, .pp .head .lang svg { display: none; }
+}

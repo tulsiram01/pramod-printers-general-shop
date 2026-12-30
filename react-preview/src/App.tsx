@@ -4,8 +4,11 @@ import { Link, Route, Routes, useNavigate } from "react-router-dom";
 import { supabase, isSupabaseConfigured } from "./lib/supabase";
 import { CATEGORIES, imageUrl, normalizeCategory, type Design } from "./types";
 import "./styles.css";
+import { Records } from "./cms/Records";
+import { Blog } from "./cms/Blog";
 const logo = "../assets/logo.png";
 function Admin() {
+  const [section, setSection] = useState("Requests");
   const navigate = useNavigate();
   const [session, setSession] = useState<Session | null>(null);
   const [checking, setChecking] = useState(true);
@@ -37,17 +40,20 @@ function Admin() {
       return;
     }
     let revision = 0;
+    let verifiedUser: string | undefined;
     const {
       data: { subscription },
     } = client.auth.onAuthStateChange((_event, next) => {
       const rev = ++revision;
       if (!next) {
+        verifiedUser = undefined;
         setSession(null);
         setChecking(false);
         setDesigns([]);
         return;
       }
-      setChecking(true);
+      // A token refresh or return from the image picker must not unmount the editor.
+      if (verifiedUser !== next.user.id) setChecking(true);
       // Wait for the Auth callback to release its lock before querying membership.
       setTimeout(async () => {
         if (rev !== revision) return;
@@ -57,7 +63,10 @@ function Admin() {
           setSession(null);
           setError("इस खाते की Admin अनुमति की पुष्टि नहीं हुई।");
           await client.auth.signOut();
-        } else setSession(next);
+        } else {
+          verifiedUser = next.user.id;
+          setSession(next);
+        }
         if (rev === revision) setChecking(false);
       }, 0);
     });
@@ -190,9 +199,8 @@ function Admin() {
             <Link to="/" className="back-link">
               ← Website
             </Link>
-            <h1>Design Manager</h1>
-            <a href="../admin.html#requests">Order &amp; booking inbox</a>
-            <p>Supabase gallery records</p>
+            <h1>Admin panel</h1>
+            <a href="#/blog">View blog</a>
           </div>
           <button
             className="btn btn-outline-dark"
@@ -206,113 +214,145 @@ function Admin() {
         </div>
         {error && <div className="alert error">{error}</div>}
         {message && <div className="alert success">{message}</div>}
-        <div className="admin-stats">
-          <div>
-            <small>Total Designs</small>
-            <b>{designs.length}</b>
-          </div>
-          <div>
-            <small>Published</small>
-            <b>{designs.filter((d) => d.is_published).length}</b>
-          </div>
-          <div>
-            <small>Hidden</small>
-            <b>{designs.filter((d) => !d.is_published).length}</b>
+        <div className="cms">
+          <div className="cm-tabs">
+            {["Requests", "Blog posts", "Designs"].map((key) => (
+              <button
+                key={key}
+                aria-pressed={key === section}
+                onClick={() => {
+                  if (
+                    key !== section &&
+                    (!document.querySelector(
+                      ".cm-sheet input:not([type=search])",
+                    ) ||
+                      confirm(
+                        "Leave this editor? Unsaved changes will be lost.",
+                      ))
+                  )
+                    setSection(key);
+                }}
+              >
+                {key}
+              </button>
+            ))}
           </div>
         </div>
-        <form className="editor-card" onSubmit={save}>
-          <h2>{editing ? "Design Edit करें" : "नया Design जोड़ें"}</h2>
-          <div className="form-grid">
-            <label>
-              Category
-              <select value={cat} onChange={(e) => setCat(e.target.value)}>
-                {CATEGORIES.filter((c) => c !== "सभी").map((c) => (
-                  <option key={c}>{c}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Title
-              <input
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                required
-              />
-            </label>
-            <label className="wide">
-              Image URL
-              <input
-                type="url"
-                value={url}
-                onChange={(e) => setUrl(e.target.value)}
-                placeholder="https://..."
-                required
-              />
-            </label>
-            <label className="wide">
-              Description
-              <textarea
-                value={desc}
-                onChange={(e) => setDesc(e.target.value)}
-                rows={3}
-              />
-            </label>
-            <label className="check-label">
-              <input
-                type="checkbox"
-                checked={published}
-                onChange={(e) => setPublished(e.target.checked)}
-              />{" "}
-              Published
-            </label>
-          </div>
-          <div className="editor-actions">
-            <button className="btn btn-primary" disabled={busy}>
-              {busy ? "Saving…" : editing ? "Update Design" : "Save Design"}
-            </button>
-            {editing && (
-              <button
-                type="button"
-                className="btn btn-outline-dark"
-                onClick={reset}
-              >
-                Cancel Edit
-              </button>
-            )}
-          </div>
-        </form>
-        <section className="admin-list">
-          <div className="list-heading">
-            <h2>Gallery Designs</h2>
-            <button
-              className="btn btn-outline-dark"
-              onClick={() => void refresh()}
-            >
-              Refresh
-            </button>
-          </div>
-          {designs.map((d) => (
-            <article className="admin-design" key={d.id}>
-              <img src={imageUrl(d.image_url)} alt="" />
-              <div className="admin-design-info">
-                <b>{d.title}</b>
-                <small>
-                  {normalizeCategory(d.category)} ·{" "}
-                  {d.is_published ? "Published" : "Hidden"}
-                </small>
+        {section === "Requests" ? (
+          <Records />
+        ) : section === "Blog posts" ? (
+          <Blog admin home="#/" />
+        ) : (
+          <>
+            <div className="admin-stats">
+              <div>
+                <small>Total Designs</small>
+                <b>{designs.length}</b>
               </div>
-              <button onClick={() => edit(d)} className="small-action">
-                Edit
-              </button>
-              <button
-                onClick={() => void remove(d.id)}
-                className="small-action danger"
-              >
-                Delete
-              </button>
-            </article>
-          ))}
-        </section>
+              <div>
+                <small>Published</small>
+                <b>{designs.filter((d) => d.is_published).length}</b>
+              </div>
+              <div>
+                <small>Hidden</small>
+                <b>{designs.filter((d) => !d.is_published).length}</b>
+              </div>
+            </div>
+            <form className="editor-card" onSubmit={save}>
+              <h2>{editing ? "Design Edit करें" : "नया Design जोड़ें"}</h2>
+              <div className="form-grid">
+                <label>
+                  Category
+                  <select value={cat} onChange={(e) => setCat(e.target.value)}>
+                    {CATEGORIES.filter((c) => c !== "सभी").map((c) => (
+                      <option key={c}>{c}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Title
+                  <input
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    required
+                  />
+                </label>
+                <label className="wide">
+                  Image URL
+                  <input
+                    type="url"
+                    value={url}
+                    onChange={(e) => setUrl(e.target.value)}
+                    placeholder="https://..."
+                    required
+                  />
+                </label>
+                <label className="wide">
+                  Description
+                  <textarea
+                    value={desc}
+                    onChange={(e) => setDesc(e.target.value)}
+                    rows={3}
+                  />
+                </label>
+                <label className="check-label">
+                  <input
+                    type="checkbox"
+                    checked={published}
+                    onChange={(e) => setPublished(e.target.checked)}
+                  />{" "}
+                  Published
+                </label>
+              </div>
+              <div className="editor-actions">
+                <button className="btn btn-primary" disabled={busy}>
+                  {busy ? "Saving…" : editing ? "Update Design" : "Save Design"}
+                </button>
+                {editing && (
+                  <button
+                    type="button"
+                    className="btn btn-outline-dark"
+                    onClick={reset}
+                  >
+                    Cancel Edit
+                  </button>
+                )}
+              </div>
+            </form>
+            <section className="admin-list">
+              <div className="list-heading">
+                <h2>Gallery Designs</h2>
+                <button
+                  className="btn btn-outline-dark"
+                  onClick={() => void refresh()}
+                >
+                  Refresh
+                </button>
+              </div>
+              {designs.map((d) => (
+                <article className="admin-design" key={d.id}>
+                  <img src={imageUrl(d.image_url)} alt="" />
+                  <div className="admin-design-info">
+                    <b>{d.title}</b>
+                    <small>
+                      {normalizeCategory(d.category)} ·{" "}
+                      {d.is_published ? "Published" : "Hidden"}
+                    </small>
+                  </div>
+                  <button onClick={() => edit(d)} className="small-action">
+                    Edit
+                  </button>
+                  <button
+                    onClick={() => void remove(d.id)}
+                    className="small-action danger"
+                  >
+                    Delete
+                  </button>
+                </article>
+              ))}
+            </section>
+          </>
+        )}
       </div>
     </div>
   );

@@ -8,7 +8,7 @@
   <script>
     const page = new URL('./react-preview-live/', location.href);
     const section = location.hash.slice(1);
-    if (['home','cards','services','about','contact','/admin'].includes(section)) page.hash=section;
+    if (['home','cards','services','about','contact','/admin','/blog'].includes(section)) page.hash=section;
     if (section==='gallery') page.hash='cards';
     location.replace(page.href);
   </script>

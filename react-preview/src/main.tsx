@@ -19,10 +19,14 @@ async function loadGallery(): Promise<Design[]> {
 }
 const adminRoute = () => location.hash.startsWith("#/admin");
 const admin = adminRoute();
+const blogRoute = () => location.hash.startsWith("#/blog");
+const blog = blogRoute();
 window.addEventListener("hashchange", () => {
-  if (adminRoute() !== admin) location.reload();
+  if (adminRoute() !== admin || blogRoute() !== blog) location.reload();
 });
-if (admin) {
+if (blog) {
+  import("./cms/Blog").then(({ Blog }) => root.render(<Blog home="#/" />));
+} else if (admin) {
   import("./App").then(({ default: App }) =>
     root.render(
       <HashRouter>

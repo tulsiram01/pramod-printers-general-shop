@@ -510,6 +510,8 @@ export default function Storefront({
             <button className="mobile" onClick={() => open("message")}>
               {contact}
             </button>
+            <a href="#/blog">{t("Blog", "ब्लॉग")}</a>
+            <a href="#/admin">{t("Admin", "एडमिन")}</a>
           </nav>
           <div className="tools">
             <button
@@ -728,7 +730,6 @@ export default function Storefront({
             <a href="../privacy.html">Privacy</a>
             <a href="../terms.html">Terms</a>
             <a href="../developer.html">Developer</a>
-            <a href="../admin.html">Admin</a>
           </>
         )}
       </footer>
